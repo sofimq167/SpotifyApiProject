@@ -1,6 +1,8 @@
 import { getValidSpotifyAccessToken } from './spotifyAuth'
 
-const BASE = '/spotify'
+// En desarrollo usamos el proxy de Vite (`/spotify -> https://api.spotify.com/v1`).
+// En producción llamamos directamente a la API de Spotify.
+const BASE = import.meta.env.PROD ? 'https://api.spotify.com/v1' : '/spotify'
 
 async function spotifyFetch(endpoint) {
   const token = await getValidSpotifyAccessToken()

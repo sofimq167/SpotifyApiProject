@@ -3,8 +3,10 @@ export function toSpotifyImageProxy(url) {
 
   try {
     const parsed = new URL(url)
+    // En dev usamos el proxy para evitar problemas CORS con i.scdn.co.
+    // En producción devolvemos la URL completa para que el navegador la pida directamente.
     if (parsed.hostname.includes('scdn.co')) {
-      return `/spotify-image${parsed.pathname}`
+      return import.meta.env.PROD ? parsed.href : `/spotify-image${parsed.pathname}`
     }
   } catch {
     return url
