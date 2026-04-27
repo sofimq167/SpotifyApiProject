@@ -2,6 +2,8 @@
 
 Aplicacion web construida con React + Vite para explorar musica usando la API de Spotify.
 
+Estudiantes: Sofía Moreno y Julian Fuentes. 
+
 Permite:
 
 - Buscar canciones, artistas y albumes.
