@@ -1,0 +1,104 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 0;
+}
+
+.loader__ring {
+  display: inline-block;
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.loader__ring div {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: ring-spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader__ring div:nth-child(1) { border-top-color: var(--accent); animation-delay: -0.45s; }
+.loader__ring div:nth-child(2) { border-top-color: var(--accent); animation-delay: -0.3s; opacity: 0.7; }
+.loader__ring div:nth-child(3) { border-top-color: var(--accent); animation-delay: -0.15s; opacity: 0.4; }
+.loader__ring div:nth-child(4) { border-top-color: var(--accent); opacity: 0.2; }
+
+@keyframes ring-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader__msg {
+  font-size: 13px;
+  color: var(--text-2);
+  letter-spacing: 0.5px;
+}
+
+/* Error State */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.error-state__icon {
+  font-size: 36px;
+  filter: grayscale(0.3);
+}
+
+.error-state__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.error-state__msg {
+  font-size: 14px;
+  color: var(--text-2);
+  max-width: 400px;
+}
+
+.error-state__btn {
+  padding: 10px 24px;
+  border-radius: 100px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.error-state__btn:hover { transform: scale(1.03); box-shadow: 0 0 16px rgba(29,185,84,0.4); }
+
+.error-state__hint {
+  font-size: 12px;
+  color: var(--text-3);
+  max-width: 360px;
+  line-height: 1.7;
+}
+
+.error-state__hint a { color: var(--accent); text-decoration: underline; }
+.error-state__hint code { background: var(--bg-card); padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.empty-state__icon { font-size: 32px; }
